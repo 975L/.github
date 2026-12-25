@@ -52,8 +52,10 @@ The same principle for apps built with Expo and React Native: one npm package pe
 |---|---|---|---|
 | <img src="images/AppCore.svg" alt="" width="80"> | [AppCore](https://github.com/975L/AppCore) · [npm](https://www.npmjs.com/package/@c975l/app-core) <br> `@c975l/app-core` | The base of an app: telling of a new version, connecting an account of the site (passkey, password, Apple, Google), age range, screen orientation, state shared between screens, and stubs to test it all with Node alone | [CoreBundle](https://github.com/975L/CoreBundle), for the account |
 | <img src="images/AppPayment.svg" alt="" width="80"> | [AppPayment](https://github.com/975L/AppPayment) · [npm](https://www.npmjs.com/package/@c975l/app-payment) <br> `@c975l/app-payment` | Products and subscriptions sold through Google Play and the App Store: prices, purchase, restoration, and purchases left unfinished. A transaction is finished at the store only once the site has taken it | [PaymentBundle](https://github.com/975L/PaymentBundle), or any site checking the proof |
+| <img src="images/AppFilm.svg" alt="" width="80"> | [AppFilm](https://github.com/975L/AppFilm) · [npm](https://www.npmjs.com/package/@c975l/app-film) <br> `@c975l/app-film` | An MP4 made on the phone, from images the app describes and a music it holds, by the system's own encoder: no server, no WebView, no FFmpeg | None |
+| <img src="images/AppMap.svg" alt="" width="80"> | [AppMap](https://github.com/975L/AppMap) · [npm](https://www.npmjs.com/package/@c975l/app-map) <br> `@c975l/app-map` | Places on a MapLibre map needing no key, named in the language of the app, with the credit its licences ask for, and the old maps of France (état-major, Cassini) laid over today's | None |
 
-`npm install @c975l/app-core` is where to start; neither package needs the other.
+`npm install @c975l/app-core` is where to start; no package needs another.
 
 ## Every bundle speaks several languages
 
