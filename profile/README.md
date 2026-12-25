@@ -2,7 +2,7 @@
 
 Open-source Symfony bundles for building websites — a shared EasyAdmin back-office, database-backed
 configuration, composable page blocks, e-commerce and more, each bundle usable on its own but designed
-to plug into the others.
+to plug into the others. Mobile apps have their own [npm packages](#the-mobile-apps).
 
 Maintained by [Laurent Marquet](https://github.com/LaurentMarquet) · PHP 8.4 · Symfony 8 · EasyAdmin 5 · MIT
 
@@ -44,6 +44,17 @@ Each rests on the core alone, plus PaymentBundle when something is paid for. Non
 
 `composer require c975l/site-bundle` pulls the core in and is usually all you need to start. A site does not need SiteBundle, though: the core plus a shop, a catalog or a gallery is a complete site on its own; SiteBundle adds *pages*, menus and collections.
 
+## The mobile apps
+
+The same principle for apps built with Expo and React Native: one npm package per responsibility. The package brings the mechanics, the app keeps its words, colors and rules. Each module is imported by its own path, so an app installs only the native modules it uses.
+
+| | Package | What it does | Site side |
+|---|---|---|---|
+| <img src="images/AppCore.svg" alt="" width="80"> | [AppCore](https://github.com/975L/AppCore) · [npm](https://www.npmjs.com/package/@c975l/app-core) <br> `@c975l/app-core` | The base of an app: telling of a new version, connecting an account of the site (passkey, password, Apple, Google), age range, screen orientation, state shared between screens, and stubs to test it all with Node alone | [CoreBundle](https://github.com/975L/CoreBundle), for the account |
+| <img src="images/AppPayment.svg" alt="" width="80"> | [AppPayment](https://github.com/975L/AppPayment) · [npm](https://www.npmjs.com/package/@c975l/app-payment) <br> `@c975l/app-payment` | Products and subscriptions sold through Google Play and the App Store: prices, purchase, restoration, and purchases left unfinished. A transaction is finished at the store only once the site has taken it | [PaymentBundle](https://github.com/975L/PaymentBundle), or any site checking the proof |
+
+`npm install @c975l/app-core` is where to start; neither package needs the other.
+
 ## Every bundle speaks several languages
 
 **The interface** (back-office, public screens, emails, guided projects) ships in English, French and Spanish, each bundle's tests failing on a key left untranslated.
@@ -71,7 +82,7 @@ Want to see it running? [bundles.975l.com](https://bundles.975l.com/en/) present
 - Application configuration lives in the database, edited in EasyAdmin — never in `.env`
 - The one exception: the languages a site speaks are declared in Symfony's own `enabled_locales`, which the framework itself reads
 - A bundle contributes to the dashboard by implementing an interface; no compiler pass to write
-- Assets are served through AssetMapper — no npm, no Node, no build step
+- A bundle's assets are served through AssetMapper — no npm, no Node, no build step
 - Admin controllers live in `Controller/Management/`
 - Every bundle is designed to be overridden rather than forked
 - A feature belongs to the bundle owning its domain, not to the one that happens to call it
